@@ -1,1 +1,1 @@
-Welcome to the SwiftfulUI wiki!
+**Use the sidebar to navigate the Wiki! -------------------->**
