@@ -1,3 +1,5 @@
+### AsyncViewBuilder
+
 Load any View from an asynchronous method and easily manage loading states.
 
 ```swift
@@ -34,6 +36,30 @@ AsyncViewBuilder(redactedStyle: .placeholder, priority: .medium) {
                .frame(width: 200, height: 200)
      case .failure:
             Text("Error")
+     }
+}
+```
+
+### AsyncLetViewBuilder
+
+Use the async let version when loading from two asynchronous methods concurrently.
+
+```swift
+AsyncLetViewBuilder(redactedStyle: .opacity, priority: .low) {
+     try await fetchImage()
+} fetchB: {
+     try await fetchText()
+} content: { phase in
+     switch phase {
+     case .loading:
+          ProgressView()
+     case .success(valueA: let image, valueB: let text):
+          HStack {
+               Image(uiImage: image)
+               Text(text)
+          }
+     case .failure:
+          Text("Error")
      }
 }
 ```
