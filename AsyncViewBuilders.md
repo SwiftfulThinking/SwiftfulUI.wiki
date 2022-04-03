@@ -1,12 +1,6 @@
-### AsyncViewBuilder
+# AsyncViewBuilder
 
 Load any View from an asynchronous method and easily manage loading states.
-
-# one
-
-## two
-
-****bad
 
 ```swift
 AsyncViewBuilder {
@@ -46,7 +40,7 @@ AsyncViewBuilder(redactedStyle: .placeholder, priority: .medium) {
 }
 ```
 
-### AsyncLetViewBuilder
+# AsyncLetViewBuilder
 
 Use the async let version when loading from two asynchronous methods concurrently.
 
