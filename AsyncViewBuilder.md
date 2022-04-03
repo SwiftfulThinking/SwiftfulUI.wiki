@@ -1,5 +1,3 @@
-### AsyncViewBuilder
-
 Load any View from an asynchronous method and easily manage loading states.
 
 ```swift
