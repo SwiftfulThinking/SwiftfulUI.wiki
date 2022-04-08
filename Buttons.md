@@ -17,3 +17,14 @@ Text("Hello, world!")
           // action
      })
 ```
+
+# .asWebLink
+
+Wrap a View in a Link and add a custom ButtonStyle. The link will open in Safari if the URL is valid.
+
+```swift
+Text("Hello, world!")
+     .asWebLink {
+          URL(string: "https://www.google.com")
+     }
+```
