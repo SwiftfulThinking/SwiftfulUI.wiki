@@ -13,3 +13,16 @@ Specify the vibration type if needed.
 Text("HELLO WORLD")
      .withHaptic(option: .heavy, onChangeOf: Equatable)
 ```
+
+```swift
+public enum HapticOption: String, CaseIterable {
+    case light
+    case medium
+    case heavy
+    case success
+    case error
+    case warning
+    case none
+    case selection
+}
+```
