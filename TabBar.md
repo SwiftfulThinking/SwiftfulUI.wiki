@@ -19,14 +19,14 @@ TabBarViewBuilder(style: .vStack)...
 
 # .tabBarItem
 
-Tag a Screen with an AnyHashable value.
+Tag a Screen with any Hashable value.
 
 ```swift
 Text("One")
      .tabBarItem(tab: AnyHashable, selection: AnyHashable)
 ```
 
-Selection conforms to AnyHashable. Update selection to switch tabs.
+Update the selection to switch tabs.
 
 ```swift
 struct TabBarExample1: View {
