@@ -4,7 +4,7 @@ Use .withFont to easily add font-related modifiers to any View.
 
 ```swift
 Text("Hello, world.")
-     .withFont(font: .headline, color: .red, lineLimit: 1, minimumScaleFactor: 1)
+     .withFont(font: .headline, color: .red)
 ```
 
 Optionally customize the lineLimit and minimumScaleFactor.
