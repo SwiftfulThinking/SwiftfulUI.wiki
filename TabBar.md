@@ -91,7 +91,7 @@ struct TabBarExample2: View {
             Text("Four")
                 .tabBarItem(tab: tabs[3], selection: selection)
         } tabBar: {
-            TabBarDefaultView(selection: $selection, tabs: tabs)
+            TabBarDefaultView(tabs: tabs, selection: $selection)
         }
     }
 }
@@ -102,7 +102,7 @@ struct TabBarExample2: View {
 Create your own TabBar View or use a default implementation.
 
 ```swift
-TabBarDefaultView(selection: $selection, tabs: tabs)
+TabBarDefaultView(tabs: tabs, selection: $selection)
 ```
 
 Customize appearance of the default implementation.
@@ -113,8 +113,8 @@ TabBarViewBuilder(style: .vStack) {
      // Tabs
 } tabBar: {
      TabBarDefaultView(
-          selection: $selection,
           tabs: tabs,
+          selection: $selection,
           accentColor: .blue,
           defaultColor: .gray,
           backgroundColor: .white,
@@ -132,8 +132,8 @@ TabBarViewBuilder(style: .zStack) {
      // Tabs
 } tabBar: {
      TabBarDefaultView(
-          selection: $selection,
           tabs: tabs,
+          selection: $selection,
           accentColor: .blue,
           defaultColor: .gray,
           backgroundColor: .white,
