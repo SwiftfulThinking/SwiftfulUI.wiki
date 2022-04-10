@@ -59,7 +59,7 @@ struct TabBarExample1: View {
 
 # TabBarItem
 
-Create your own model or use TabBarItem for convenience.
+Create your own Hashable model or use TabBarItem for convenience.
 
 ```swift
 TabBarItem(title: String?, iconName: String?, image: UIImage?, badgeCount: Int?)
