@@ -62,7 +62,7 @@ struct TabBarExample1: View {
 Create your own model or use TabBarItem for convenience.
 
 ```swift
-TabBarItem(title: String?, iconName: String?, image: UIImage?)
+TabBarItem(title: String?, iconName: String?, image: UIImage?, badgeCount: Int?)
 ```
 ```swift
 struct TabBarExample2: View {
@@ -72,7 +72,7 @@ struct TabBarExample2: View {
     
     init() {
         tabs = [
-            TabBarItem(title: "Home", iconName: "heart.fill"),
+            TabBarItem(title: "Home", iconName: "heart.fill", badgeCount: 5),
             TabBarItem(title: "Browse", iconName: "magnifyingglass"),
             TabBarItem(title: "Discover", iconName: "globe"),
             TabBarItem(title: "Profile", iconName: "person.fill")
