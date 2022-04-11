@@ -19,7 +19,7 @@ RoundedRectangle(cornerRadius: 10)
             }
 ```
 
-# . withMagnificationGesture
+# .withMagnificationGesture
 
 Add a MagnificationGesture to a View.
 
@@ -39,7 +39,7 @@ RoundedRectangle(cornerRadius: 10)
      }
 ```
 
-# . withRotationGesture
+# .withRotationGesture
 
 Add a RotationGesture to a View.
 
