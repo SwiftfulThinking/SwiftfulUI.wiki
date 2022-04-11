@@ -8,84 +8,53 @@ RoundedRectangle(cornerRadius: 10)
      .withDragGesture()
 ```
 
-### Customize the gesture with optional parameters.
+Customize the gesture with optional parameters.
 
 ```swift
 RoundedRectangle(cornerRadius: 10)
-     .frame(width: 300, height: 200)
-     .withDragGesture(axes: .horizontal, resets: true)
+            .frame(width: 300, height: 200)
+            .withDragGesture(resets: false, animation: .spring(), rotationMultiplier: 1.1, scaleMultiplier: 1.1) { dragOffset in
+                let tx = dragOffset.height
+                let ty = dragOffset.width
+            }
 ```
 
-Customize drag animation, add rotation multiplier (horizontal movement only), or a scale multiplier. 
+# . withMagnificationGesture
+
+Add a MagnificationGesture to a View.
 
 ```swift
 RoundedRectangle(cornerRadius: 10)
      .frame(width: 300, height: 200)
-     .withDragGesture(animation: .spring(), rotationMultiplier: 1.1, scaleMultiplier: 1.1) { dragOffset in
-          let offsetY = dragOffset.height
-          let offsetX = dragOffset.width
+     . withMagnificationGesture()
+```
+
+Customize the gesture with optional parameters.
+
+```swift
+RoundedRectangle(cornerRadius: 10)
+     .frame(width: 300, height: 200)
+     .withMagnificationGesture(resets: false, animation: .spring(), scaleMultiplier: 1.1) { scale in
+                     
      }
 ```
 
-The modifier will manage the View's offset onEnded. The onEnded escaping closure is for convenience.
-
-```swift
-RoundedRectangle(cornerRadius: 10)
-     .frame(width: 300, height: 200)
-     .withDragGesture { dragOffset in
-          let offsetY = dragOffset.height
-          let offsetX = dragOffset.width
-     }
-```
-
-```swift
-RoundedRectangle(cornerRadius: 10)
-     .frame(width: 300, height: 200)
-     .withDragGesture(.horizontal, resets: true, animation: .spring(), rotationMultiplier: 1.1, scaleMultiplier: 1.1, onEnded: nil)
-```
-
-# .withRotationGesture
+# . withRotationGesture
 
 Add a RotationGesture to a View.
 
 ```swift
 RoundedRectangle(cornerRadius: 10)
      .frame(width: 300, height: 200)
-     .withRotationGesture()
+     . withRotationGesture()
 ```
 
-Determine if the View should reset at the end of the gesture.
+Customize the gesture with optional parameters.
 
 ```swift
 RoundedRectangle(cornerRadius: 10)
      .frame(width: 300, height: 200)
-     .withDragGesture(axes: .horizontal, resets: true)
-```
-
-Customize drag animation, add rotation multiplier (horizontal movement only), or a scale multiplier. 
-
-```swift
-RoundedRectangle(cornerRadius: 10)
-     .frame(width: 300, height: 200)
-     .withDragGesture(animation: .spring(), rotationMultiplier: 1.1, scaleMultiplier: 1.1) { dragOffset in
-          let offsetY = dragOffset.height
-          let offsetX = dragOffset.width
+     .withRotationGesture(resets: false, animation: .spring()) { angle in
+                    
      }
-```
-
-The modifier will manage the View's offset onEnded. The onEnded escaping closure is for convenience.
-
-```swift
-RoundedRectangle(cornerRadius: 10)
-     .frame(width: 300, height: 200)
-     .withDragGesture { dragOffset in
-          let offsetY = dragOffset.height
-          let offsetX = dragOffset.width
-     }
-```
-
-```swift
-RoundedRectangle(cornerRadius: 10)
-     .frame(width: 300, height: 200)
-     .withDragGesture(.horizontal, resets: true, animation: .spring(), rotationMultiplier: 1.1, scaleMultiplier: 1.1, onEnded: nil)
 ```
