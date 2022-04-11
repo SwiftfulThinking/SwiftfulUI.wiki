@@ -13,17 +13,6 @@ FrameReader(coordinateSpace: .global) { frame in
 }
 ```
 
-# LocationReader
-
-Use LocationReader if you only need a CGPoint. This limits the new View's frame to .frame(width: 0, height: 0).
-
-```swift
-LocationReader { location in
-      let xPosition = location.x
-      let yPostition = location.y
-}
-```
-
 # .readingFrame
 
 Get the frame of a View.
@@ -33,6 +22,18 @@ Text("Hello, world!")
      .readingFrame { frame in
 
      }
+```
+
+
+# LocationReader
+
+Use LocationReader if you only need a CGPoint. This limits the new View's frame to .frame(width: 0, height: 0).
+
+```swift
+LocationReader { location in
+      let xPosition = location.x
+      let yPostition = location.y
+}
 ```
 
 # .readingLocation
