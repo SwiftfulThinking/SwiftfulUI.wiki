@@ -13,7 +13,7 @@ FrameReader(coordinateSpace: .global) { frame in
 }
 ```
 
-# .readingFrame
+## .readingFrame
 
 Get the frame of a View.
 
@@ -36,7 +36,7 @@ LocationReader { location in
 }
 ```
 
-# .readingLocation
+## .readingLocation
 
 Get the center point of a View.
 
