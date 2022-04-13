@@ -63,6 +63,8 @@ Create your own Hashable model or use TabBarItem for convenience.
 
 ```swift
 TabBarItem(title: String?, iconName: String?, image: UIImage?, badgeCount: Int?)
+
+tab.updateBadgeCount(to: 0)
 ```
 ```swift
 struct TabBarExample2: View {
@@ -72,8 +74,8 @@ struct TabBarExample2: View {
     
     init() {
         tabs = [
-            TabBarItem(title: "Home", iconName: "heart.fill", badgeCount: 5),
-            TabBarItem(title: "Browse", iconName: "magnifyingglass"),
+            TabBarItem(title: "Home", iconName: "heart.fill"),
+            TabBarItem(title: "Browse", iconName: "magnifyingglass", badgeCount: 5),
             TabBarItem(title: "Discover", iconName: "globe"),
             TabBarItem(title: "Profile", iconName: "person.fill")
         ]
@@ -85,6 +87,9 @@ struct TabBarExample2: View {
             Text("One")
                 .tabBarItem(tab: tabs[0], selection: selection)
             Text("Two")
+                 .onAppear {
+                      tabs[0].updateBadgeCount(to: 0)
+                 }
                 .tabBarItem(tab: tabs[1], selection: selection)
             Text("Three")
                 .tabBarItem(tab: tabs[2], selection: selection)
