@@ -17,10 +17,10 @@ AsyncViewBuilder {
 }
 ```
 
-Optionally add a redacted state during the `.loading` phase or specify the Task's priority. 
+Optionally specify the Task's priority and redacted style. Only the loading phase will be redacted.
 
 ```swift
-AsyncViewBuilder(redactedStyle: .placeholder, priority: .medium) {
+AsyncViewBuilder(priority: .medium, redactedStyle: .placeholder) {
      try await fetchImage()
 } content: { phase in
      switch phase {
@@ -34,8 +34,29 @@ AsyncViewBuilder(redactedStyle: .placeholder, priority: .medium) {
                .resizable()
                .scaledToFit()
                .frame(width: 200, height: 200)
-     case .failure:
-            Text("Error")
+     case .failure(let error):
+            Text(error.localizedDescription)
+     }
+}
+```
+
+Set redactedOnFailure to true to keep the View redacted on .failure.
+
+```swift
+AsyncViewBuilder(redactedStyle: .placeholder, redactedOnFailure: true) {
+     try await fetchImage()
+} content: { phase in
+     switch phase {
+     case .loading, .failure:
+          Image(uiImage: UIImage(systemName: "heart.fill")!)
+               .resizable()
+               .scaledToFit()
+               .frame(width: 200, height: 200)
+     case .success(let image):
+           Image(uiImage: image)
+               .resizable()
+               .scaledToFit()
+               .frame(width: 200, height: 200)
      }
 }
 ```
@@ -45,7 +66,7 @@ AsyncViewBuilder(redactedStyle: .placeholder, priority: .medium) {
 Use the async let version when loading from two asynchronous methods concurrently.
 
 ```swift
-AsyncLetViewBuilder(redactedStyle: .opacity, priority: .low) {
+AsyncLetViewBuilder(redactedStyle: .opacity) {
      try await fetchImage()
 } fetchB: {
      try await fetchText()
