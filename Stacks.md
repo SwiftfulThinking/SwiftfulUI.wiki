@@ -1,11 +1,11 @@
 # LazyZStack (aka AnyRecursiveView)
 
-Use LazyZStack to handle an array where you want to render only 1 item at a time. This is similar to adding all items into a ZStack and then adding logic to determine which item to render based on selection. However, this component also handles the view's rendering lifecycle / zindex patterns so that SwiftUI Transitions always work as expect.
- 
+Use LazyZStack to handle an set of Views where you want to render only one View at a time. This is similar to adding all items into a ZStack and then adding logic to determine which item to render based on selection. However, this component also handles the View's rendering lifecycle and ZIndex patterns so that SwiftUI Transitions always work as expected. LazyZStack supports Bool, Int, or Identifiable selection.
+
 Example with Bool selection.
 
 ```swift
-LazyZStack(selection: selectedIndex == 0) { value in
+LazyZStack(selection: showSecondView) { value in
      if value {
           Rectangle()
                .fill(Color.red)
