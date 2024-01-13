@@ -84,3 +84,22 @@ AsyncLetViewBuilder(redactedStyle: .opacity) {
      }
 }
 ```
+
+# AsyncButton
+
+SwiftUI Button with async closure to handle isPerformingAction state.
+
+```swift
+AsyncButton {
+     try? await Task.sleep(nanoseconds: 2_000_000_000)
+} label: { isPerformingAction in
+     ZStack {
+          if isPerformingAction {
+                ProgressView()
+          }
+            
+          Text("Hello, world!")
+               .opacity(isLoading ? 0 : 1)
+     }
+}
+```
