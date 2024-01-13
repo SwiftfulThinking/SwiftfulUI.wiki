@@ -6,6 +6,15 @@ Note: There is no didFinishLaunchingWithOptions because that method is triggered
 
 ```swift
 RootView(
+     delegate: delegate,
+     content: {
+          Text("Home")
+     }
+)
+```
+
+```swift
+RootView(
      delegate: RootDelegate(
           onApplicationDidAppear: {
                     
