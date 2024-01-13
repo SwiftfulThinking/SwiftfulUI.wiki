@@ -40,3 +40,23 @@ RootView(
      }
 )
 ```
+
+# CountdownViewBuilder
+
+A ViewBuilder that provides a String value representing the amount of time left until and end Date.
+
+Use .timeAs_00_00_00 to display time as "08:59:06"
+Use .timeAs_h_m_s to display time as "8h 59m 6s"
+
+```swift
+CountdownViewBuilder(
+     endTime: endTime,
+     displayOption: .timeAs_00_00_00,
+     content: { string in
+          Text(string)
+     },
+     onTimerEnded: {
+     
+     }
+)
+```
