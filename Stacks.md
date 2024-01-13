@@ -5,7 +5,7 @@ Use LazyZStack to handle an array where you want to render only 1 item at a time
 Example with Bool selection.
 
 ```swift
-AnyRecursiveView(selection: selectedIndex == 0) { value in
+LazyZStack(selection: selectedIndex == 0) { value in
      if value {
           Rectangle()
                .fill(Color.red)
@@ -21,7 +21,7 @@ AnyRecursiveView(selection: selectedIndex == 0) { value in
 Example with Identifiable selection.
 
 ```swift
-AnyRecursiveView(selection: selection, items: questions) { value in
+LazyZStack(selection: selection, items: questions) { value in
      Rectangle()
           .fill(
                value.text == "one" ? Color.red :
@@ -34,4 +34,5 @@ AnyRecursiveView(selection: selection, items: questions) { value in
 }
 ```
 
-TODO: SemiLazyZStack
+## TODO:
+- SemiLazyZStack
