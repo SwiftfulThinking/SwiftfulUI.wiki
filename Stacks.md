@@ -34,5 +34,5 @@ LazyZStack(selection: selection, items: questions) { value in
 }
 ```
 
-## TODO:
+To do:
 - SemiLazyZStack
