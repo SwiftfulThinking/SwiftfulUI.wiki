@@ -24,7 +24,7 @@ Convenience configurations...
 Text("Hello, world!")
      .asButton(.tap, action: {
                         
-})
+     })
                 
 Text("Hello, world!")
      .asButton(.press, action: {
