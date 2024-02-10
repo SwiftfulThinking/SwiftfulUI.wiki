@@ -27,3 +27,11 @@ The first time a View disappears.
                 
 }
 ```
+
+# asStretchyHeader
+
+Use for header cells within a ScrollView to stretch the cell when user scrolls down too far (similar to Spotify UX).
+
+```swift
+.asStretchyHeader(startingHeight: 300)
+```
